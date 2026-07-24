@@ -1,6 +1,6 @@
 ---
 name: practice-sheet
-description: Generate an ungraded practice sheet or worksheet with a difficulty ladder, worked examples, hints, and full solutions. Use when the user asks for a practice sheet, worksheet, homework sheet, drill sheet, revision questions, or practice problems for students to work through. Do not use for graded exams or tests.
+description: Generate an ungraded practice sheet or worksheet with a difficulty ladder and an answer key. Use when the user asks for a practice sheet, worksheet, homework sheet, drill sheet, revision questions, or practice problems for students to work through. Do not use for graded exams or tests.
 argument-hint: "[topic] [material files]"
 ---
 
@@ -22,18 +22,27 @@ reachable from the last. The first hard question should be solvable by a student
 who worked the mediums above it. Never open with the hardest item — a student who
 fails Q1 closes the sheet.
 
-**Worked example at the top of each section.** Before the first question of a
-section, show one fully solved problem of the same shape. Label it clearly as an
-example. This is the difference between a worksheet and a wall.
+**No worked examples.** Do not prepend a solved example to a section. Straight
+into the questions.
 
-**Hints, not answers.** Each question carries a collapsed hint — a single line
-naming the concept or the first step, never the method. Format as
-`> **Hint:** ...` under the question. The hint should reduce the search space, not
-the thinking.
+**No hints, no source anchors on the student sheet.** Just the question text.
+Source anchors still live in the internal item data for the critic's
+groundedness check, but never print on either student-facing file.
 
-**Solutions explain, they do not just state.** For every question, the solutions
-file gives the answer *and* one sentence on why the obvious wrong approach fails.
-For numericals, show every step with units.
+**Sections restart numbering at 1.** If the sheet is organized into sections
+(e.g. Section A / Section B), each section's questions start again at 1, not
+continuing the count from the previous section.
+
+**Minimal header instructions.** At the top of the sheet, state only what's
+essential to start: attempt-all note and time allowed, 1-2 lines total. No
+procedural walkthrough, no "check the solutions sheet after" essay, no
+restating what's already obvious from the paper.
+
+**Solutions are answers, not essays.** For every question, give the correct
+answer. Add a brief explanation only for questions marked medium/hard
+difficulty where the answer alone wouldn't let a student self-check their
+working — skip explanations on easy items. No wrong-approach commentary, no
+reteach notes.
 
 **Spiral coverage.** Later questions may combine two earlier concepts. This is
 encouraged and is the reason a practice sheet exists at all. Instruct
@@ -46,7 +55,9 @@ Do not over-reject here — but groundedness is still absolute.
 
 ## Output
 
-- `{subject}-practice-sheet.pdf` / `.docx` — questions, difficulty labels, hints, worked examples
-- `{subject}-solutions.pdf` / `.docx` — full solutions with the wrong-approach note
+- `{subject}-practice-sheet.pdf` / `.docx` — questions with difficulty labels
+  only, no hints, no worked examples
+- `{subject}-solutions.pdf` / `.docx` — answers, with a brief explanation on
+  medium/hard items only
 
 Both are student-facing. The student is meant to try first, then check.

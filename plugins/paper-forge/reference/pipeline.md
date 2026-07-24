@@ -27,11 +27,15 @@ image, a school/institution name, a paper title, or a reference paper whose
 header and instruction wording should be matched. These are formatting inputs,
 not content — they produce no topic-map entries.
 
-- If any are supplied, reuse them as given: same logo file, same name, same
-  title, same instruction phrasing and layout style as the reference.
-- If none are supplied, fall back to a generic default header: no logo, a
-  plain title built from `{subject} — {paper type}`, and a placeholder school
-  name line the user can find-and-replace.
+- If a school logo image is supplied, use that logo file. If no logo is
+  supplied, default to the general school logo at the project root
+  (`general_school_logo.png`) — do not fall back to no-logo unless that file
+  is also missing.
+- For name, title, and instruction phrasing: if supplied, reuse them as
+  given, matching a reference paper's layout style where one is provided. If
+  none are supplied, fall back to a plain title built from
+  `{subject} — {paper type}` and a placeholder school name line the user can
+  find-and-replace.
 
 ## Phase 2 — Resolve the spec
 
@@ -94,6 +98,13 @@ Build each deliverable in two steps:
      not on PATH, locate the installed binary (`Get-Command`, or the usual
      WinGet package folders) rather than asking the user to install anything
      — both are expected to already be present.
+     **Known bug:** headless `msedge` fails silently (or errors `Multiple
+     targets are not supported in headless mode`) when the staging HTML's
+     path contains a space — which every path under this repo does. Work
+     around it: copy/generate `staging.html` into a space-free temp
+     directory (e.g. `C:\temp\<subject>\`), print the PDF there, then move
+     the finished PDF into `output_dir` and delete the temp copy. Never hand
+     the user a missing or silently-failed PDF because of this.
 
 Delete the `.md` and `.html` staging files once the conversions succeed. Only
 the files named in `outputs` should remain in `output_dir`.
